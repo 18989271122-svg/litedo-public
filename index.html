@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="轻办">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer">
+<title>轻办 · LiteDo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>:root{color-scheme:light;--bg:#f5f7fc;--paper:#fff;--ink:#182742;--sub:#647491;--line:#e6ebf4;--blue:#1667eb;--soft:#eaf2ff;--danger:#d54450;--green:#008566;--shadow:0 5px 22px #21396406;--nav:calc(72px + env(safe-area-inset-bottom));font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:root.dark{color-scheme:dark;--bg:#101622;--paper:#192232;--ink:#eef3ff;--sub:#a6b6ce;--line:#2c394e;--blue:#76b0ff;--soft:#1c3658;--danger:#ff898f;--green:#51d6b0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body,h1,h2,h3,p{margin:0}body{background:var(--bg);color:var(--ink);overflow-wrap:anywhere}button,input,textarea,select{color:inherit;font:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;padding:8px;cursor:pointer;transition:background .15s,transform .15s;border-radius:12px}button:active{transform:scale(.97)}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}a{color:var(--blue)}[hidden]{display:none!important}svg{width:21px;height:21px;vertical-align:middle;flex:none}h1{font-size:32px;letter-spacing:-1px;line-height:1.28}h2{font-size:19px}h3{font-size:16px}small,.muted{color:var(--sub);font-size:13px}.sub{color:var(--sub);font-size:14px;margin-top:6px}.danger{color:var(--danger)}.blue{color:var(--blue)}.bold{font-weight:650}.flex,.between,header,.meta,.actions{display:flex;align-items:center;gap:10px}.between,header{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.ico{padding:0;width:40px;height:40px;flex:none}.card,.ico.surface{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:19px}.ico.surface{border-radius:50%}.primary,.tonal{font-weight:600;min-height:44px;padding:10px 18px}.primary{background:#1768ee;color:white;box-shadow:0 5px 14px #1768ee26}.tonal{background:var(--soft);color:var(--blue)}.wide{width:100%}#shell{max-width:1530px;margin:auto;display:grid;grid-template-columns:225px minmax(0,1fr) 312px;gap:clamp(24px,3vw,50px);padding-right:3vw}#rail,#right{position:sticky;top:0;height:100dvh;overflow:auto;scrollbar-width:none}#rail{padding:36px 18px 25px;display:flex;flex-direction:column;gap:6px;background:var(--paper);border-inline:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:750;padding:0 8px 27px}.brand img{width:40px;border-radius:12px}.brand b{font-size:14px;color:var(--sub);font-weight:500}
+#rail button{justify-content:flex-start;padding:12px 14px;gap:13px;font-weight:550;text-align:left}#rail .primary{justify-content:center;margin:0 0 19px}#rail .active,.on{background:var(--soft);color:var(--blue);font-weight:650}#rail .cap{margin:23px 0 6px;border-top:1px solid var(--line);padding:19px 0 0 15px;font-size:13px;color:var(--sub)}#rail .foot{margin-top:auto;padding-top:24px}.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--c);flex:none}.counter{margin-left:auto;font-size:13px;color:var(--sub)}
+main{padding:43px 0 80px;min-width:0}header{margin-bottom:24px}#right{padding:47px 0 26px}#right .card{margin-bottom:20px}#nav{display:none}
+.hero{position:relative;background:linear-gradient(110deg,#1262e8,#478efa 66%,#89c8ff);color:white;display:flex;align-items:center;min-height:164px;border-radius:23px;overflow:hidden;padding:28px;isolation:isolate;box-shadow:0 9px 22px #146be218}.land{position:absolute;bottom:0;right:0;width:auto;height:100%;max-width:85%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 42%)}.ring{width:96px;height:96px;position:relative;display:grid;place-items:center;flex:none}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.ring b{font-size:23px;letter-spacing:-.5px}.hero .desc{margin-left:22px;text-shadow:0 1px 8px #18559644}.hero h2{font-size:23px;margin:3px 0}.hero p{font-size:13px;color:#eff8ff}
+.fast{display:flex;align-items:center;margin:20px 0 25px;gap:6px;padding:9px 10px 9px 17px}.fast input{background:none;border:0;flex:1;min-width:0;padding:8px 0;outline:none;font-size:16px}.fast .ico{background:var(--soft);color:var(--blue)}.fast:focus-within{border-color:var(--blue)}.fast .primary{min-height:40px;width:40px;padding:0;border-radius:12px}
+.section{margin:22px 0 11px}.section h3{display:flex;align-items:center;gap:9px}.chip{display:inline-flex;align-items:center;background:var(--soft);color:var(--blue);border-radius:9px;min-width:23px;justify-content:center;padding:1px 7px;font-size:12px;font-weight:600}
+.row{display:flex;position:relative;align-items:center;gap:8px;padding:12px 13px}.row+.row,.setting+.setting{border-top:1px solid var(--line)}.task{flex:1;min-width:0;display:block;text-align:left;padding:5px}.task strong{font-size:16px;font-weight:600;display:block;white-space:pre-wrap}.check{padding:6px;color:var(--c)}.check svg{width:24px;height:24px}.meta{margin-top:6px;gap:6px 13px;flex-wrap:wrap;color:var(--sub);font-size:12px}.meta span{display:inline-flex;align-items:center;gap:4px}.meta svg{width:14px;height:14px}.done strong{text-decoration:line-through;color:var(--sub)}.done .check{color:var(--green)}.empty{padding:34px 14px;text-align:center}.empty>svg{width:72px;height:64px;margin-bottom:11px}.empty p{margin:5px 0 12px}.empty button{font-size:14px}.pad{padding:20px}
+.calendar{padding:18px}.dates{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px 0;margin-top:10px}.dates button{position:relative;width:100%;max-width:44px;aspect-ratio:1/1;justify-self:center;padding:0;font-size:14px}.dates .selected{background:#1768ee;color:#fff;border-radius:50%}.dates small{padding:4px 0}.dates i{position:absolute;bottom:2px;width:4px;height:4px;background:currentColor;border-radius:50%}.upcoming{padding:12px 0;display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%}.upcoming+.upcoming{border-top:1px solid var(--line)}.upcoming .dot{margin-top:8px}.upcoming b{font-size:14px;display:block}
+.chips{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:7px 0}.chips button{white-space:nowrap;border:1px solid var(--line);padding:7px 14px;background:var(--paper);font-size:14px}.chips button.on{background:var(--soft);border-color:var(--blue)}
+.setting{display:flex;width:100%;justify-content:space-between;padding:16px;border-radius:0;text-align:left;gap:12px;align-items:center}.setting span{flex:1}.setting>svg:first-child{color:var(--blue)}.block{margin-top:18px}.stack{display:grid;gap:14px}.stack>*{min-width:0}
+dialog{color:var(--ink);border:0;border-radius:24px;box-shadow:0 18px 80px #081b4440;background:var(--paper);padding:0;max-height:90dvh;width:min(540px,94vw);overscroll-behavior:contain}dialog::backdrop{background:#10234366;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.dlghead{padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:3}.dlgbody{padding:20px 22px max(23px,env(safe-area-inset-bottom))}.dlgbody h3{margin-top:4px}.dlgbody p{line-height:1.75}
+label.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--sub);min-width:0}input:not([type=checkbox]):not([type=radio]):not(.bare),textarea,select{font:inherit;font-size:16px;width:100%;max-width:100%;min-width:0;min-height:45px;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 11px;outline:none}input[type=date],input[type=time]{-webkit-appearance:none}input::placeholder,textarea::placeholder{color:var(--sub);opacity:.84}input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none}input:focus,select:focus,textarea:focus{outline:2px solid var(--blue)}textarea{resize:vertical}.pair{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}.hint{padding:12px;background:var(--soft);border-radius:12px;font-size:14px}.dangerline{color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,transparent)}.stats{height:168px;display:flex;gap:4px;align-items:flex-end;margin:18px 0 8px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 41px,var(--line) 41px 42px)}.bar{background:linear-gradient(#63a9ff,#1968ed);border-radius:5px 5px 0 0;flex:1;min-width:0;padding:0;position:relative}.bar span{position:absolute;bottom:100%;color:var(--sub);font-size:12px}.big{font-size:32px;font-weight:700;color:var(--blue)}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);border-radius:14px;background:#16263e;color:white;padding:12px 18px;z-index:10;width:max-content;max-width:92%;box-shadow:0 8px 30px #06102933}#toast button{color:#9eceff;font-weight:650;padding:4px 8px}
+@media(hover:hover){button:hover:not(.primary,.selected,.tonal,.on){background:var(--soft)}.primary:hover{filter:brightness(1.08)}}
+@media(max-width:1100px){#shell{grid-template-columns:196px minmax(0,1fr) 270px;gap:20px;padding-right:18px}.calendar{padding:12px}.hero{padding:20px}.hero .desc{margin-left:14px}.hero h2{font-size:20px}.ring{width:78px;height:78px}.hero .land{opacity:.82}}
+@media(max-width:960px){#right{display:none}#shell{grid-template-columns:200px minmax(0,1fr);gap:30px;padding-right:30px}}
+@media(max-width:720px){#rail{display:none}#shell{display:block;padding:0}main{max-width:590px;margin:auto;padding:calc(env(safe-area-inset-top) + 24px) 17px calc(var(--nav) + 25px)}header{margin-bottom:19px}h1{font-size:29px}.actions{gap:7px}.hero{min-height:137px;border-radius:20px;padding:18px}.hero h2{font-size:19px}.hero p{font-size:12px}.hero .land{max-width:70%;height:auto;opacity:.8}.ring{width:76px;height:76px}.ring b{font-size:20px}.hero .desc{margin-left:14px}.fast{margin:15px 0 20px;padding:7px 8px 7px 13px}.fast input{font-size:16px}.row{padding:11px 7px;gap:3px}.card{border-radius:16px}.meta{gap:5px 9px}.empty{padding:28px 10px}.pad{padding:16px}#nav{display:grid;position:fixed;background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(18px);height:var(--nav);bottom:0;left:0;right:0;grid-template-columns:repeat(5,1fr);padding:6px 5px env(safe-area-inset-bottom);align-items:start;border-top:1px solid var(--line);z-index:5}#nav button{flex-direction:column;font-size:11px;gap:4px;color:var(--sub);padding:6px 0}#nav svg{width:23px;height:23px}#nav button.active{color:var(--blue);font-weight:650}#nav .primary{color:white;border-radius:50%;height:51px;width:51px;justify-self:center;box-shadow:0 5px 16px #1369ef40}#nav .primary svg{width:29px;height:29px}#toast{bottom:calc(var(--nav) + 12px)}dialog{width:100%;max-width:100%;margin:auto auto 0;border-radius:24px 24px 0 0;max-height:93dvh}.dlgbody{padding-inline:17px}.calendar{padding:15px}.dates button{max-width:42px}}
+@media(max-width:365px){.hero{padding:12px}.hero h2{font-size:17px}.ring{width:64px;height:64px}.hero .desc{margin-left:9px}.fast>svg{display:none}main{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.alertbar{margin:0 0 15px;font-weight:600}.dark .hero{background:linear-gradient(110deg,#123d9a,#2466ce 70%,#659bdd)}.dark .hero .land{opacity:.72}
+</style>
+</head>
+<body>
+<div id="shell"><aside id="rail"></aside><main id="page"></main><aside id="right"></aside></div>
+<nav id="nav"></nav>
+<dialog id="modal" aria-labelledby="dlgTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="importer" type="file" accept="application/json,.json" hidden>
+<noscript>轻办需要启用 JavaScript。</noscript>
+<script>"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)],modal=$('#modal'), key='litedo.pwa.v1';
+const paths={
+sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',
+cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1',
+list:'M9 6h12M9 12h12M9 18h12M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2',
+person:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-1a8 6 0 0 1 16 0v1Z',
+plus:'M12 4v16M4 12h16',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+bell:'M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20q2 3 4 0',
+mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4',
+round:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3.5 3.5L17 9',
+time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+more:'M5 12h.2M12 12h.2M19 12h.2',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7',
+repeat:'M3 11V9a4 4 0 0 1 4-4h13l-3-3m3 3-3 3m4 5v2a4 4 0 0 1-4 4H4l3-3m-3 3 3 3',
+chart:'M4 20V10h3v10ZM11 20V4h3v16ZM18 20v-7h3v7Z',
+close:'M6 6l12 12M18 6 6 18',up:'M12 20V4m-7 7 7-7 7 7',folder:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Z',
+export:'M12 16V2m-4 4 4-4 4 4M5 10H3v11h18V10h-2',import:'M12 2v14m-4-4 4 4 4-4M5 10H3v11h18V10h-2',
+spark:'M10 3l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM19 2v6m-3-3h6',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',
+device:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 19h2'
+};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k=='more'?3.6:1.85}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(act,label,body,cls='',id='')=>`<button type="button" data-a="${act}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}" class="${cls}">${body}</button>`;
+const ico=(act,label,k,id='',cls='')=>btn(act,label,ic(k),'ico '+cls,id);
+const pad=n=>('0'+n).slice(-2), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,today=()=>iso(new Date()),stamp=s=>new Date(s+'T12:00:00'), shift=(s,n)=>{let d=stamp(s);d.setDate(d.getDate()+n);return iso(d)},month=(s,n)=>{let d=stamp(s);d.setMonth(d.getMonth()+n,1);return iso(d)},days=s=>stamp(shift(month(s,1),-1)).getDate(),fmt=s=>`${+s.slice(5,7)}月${+s.slice(8)}日`,week=s=>'星期'+'日一二三四五六'[stamp(s).getDay()],clock=d=>pad(d.getHours())+':'+pad(d.getMinutes()),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const colors=['#2476ec','#099f83','#f49722','#8965de','#dc517e','#568197'],rankColors=['#a7b4c8','#3987de','#ea971a','#eb5966'], ranks=['普通','低','中','高'],cycles=['不重复','每天','每周','每月','每年'],icons=['📁','💼','📚','🏠','🌱','🏃','🎨','🛒','✈️','💡'];
+const fresh=()=>({tasks:[],folders:['工作','学习','生活'].map((name,i)=>({name,id:uid(),color:colors[i],icon:icons[i+1]})),theme:'auto',hour:9});
+let data=fresh(),revision=null,blocked=false,tab=0,selected=today(),folder='',tag='',search='',filter=0,fold=true,sortTime=false,statMonth=false,cursor=today(),toastTimer,speech,installPrompt;
+function read(){
+ try{const incoming=localStorage.getItem(key);data=incoming?validate(JSON.parse(incoming)):fresh();revision=incoming;blocked=false}
+ catch{blocked=true}
+}
+function validDay(s){return typeof s=='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(stamp(s))==s}
+function validate(v){
+ const str=x=>typeof x=='string',num=x=>Number.isSafeInteger(x)&&x>=0,ids=new Set();
+ function id(x){if(!str(x)||!/^[a-z0-9]{5,60}$/.test(x)||ids.has(x))return false;ids.add(x);return true}
+ if(!v||!Array.isArray(v.tasks)||!Array.isArray(v.folders)||!['dark','auto','light'].includes(v.theme)||!num(v.hour)||v.hour>23||!v.folders.every(f=>id(f.id)&&str(f.name)&&icons.includes(f.icon)&&colors.includes(f.color))||!v.tasks.every(t=>id(t.id)&&str(t.title)&&t.title.trim()&&str(t.note)&&str(t.folder)&&Array.isArray(t.tags)&&t.tags.every(str)&&Array.isArray(t.parts)&&t.parts.every(p=>str(p.text)&&typeof p.done==='boolean')&&(t.day===''||validDay(t.day))&&(t.time===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time))&&validDay(t.created)&&(!t.done||validDay(t.done))&&num(t.trash)&&num(t.rank)&&t.rank<4&&num(t.cycle)&&t.cycle<5&&num(t.step)&&t.step>=1&&t.step<=99&&num(t.advance)&&t.advance<=10080&&num(t.snooze)&&typeof t.notify=='boolean'&&typeof t.sent=='boolean'&&num(t.anchor)&&t.anchor<=31))throw Error('内容不符合轻办备份格式');
+ return v
+}
+function save(){
+ try{if(blocked||localStorage.getItem(key)!==revision)throw Error('conflict');
+ const s=JSON.stringify(validate(data));localStorage.setItem(key,s);revision=s;return true}
+ catch(e){if(revision)data=JSON.parse(revision);else data=fresh();alert(e.message==='conflict'?'存储不可用或其他页面已有修改。请允许本地存储并刷新后重试。':'保存失败，请检查输入或存储空间。');return false}
+}
+const live=()=>data.tasks.filter(t=>!t.trash),bin=()=>data.tasks.filter(t=>t.trash),get=id=>data.tasks.find(t=>t.id===id),group=id=>data.folders.find(f=>f.id===id),due=t=>t.day?+new Date(t.day+'T'+(t.time||'23:59')+':00'):Infinity,late=t=>!t.done&&due(t)<Date.now(),fire=t=>t.snooze||due(t)-t.advance*60000,alerting=t=>!t.trash&&!t.done&&t.notify&&!t.sent&&fire(t)<=Date.now();
+const focusList=()=>live().filter(t=>t.done?t.done===today():!t.day||t.day<=today()),sorted=rows=>[...rows].sort((a,b)=>Number(late(b))-Number(late(a))||(sortTime?0:b.rank-a.rank)||due(a)-due(b));
+function toast(s,action='',label='',id=''){
+ clearTimeout(toastTimer);let el=$('#toast');el.hidden=false;el.innerHTML=esc(s)+(action?btn(action,label,esc(label),'',id):'');toastTimer=setTimeout(()=>el.hidden=true,action?5000:2600)
+}
+function blank(){return {id:uid(),title:'',note:'',created:today(),folder:tab===2?folder:'',tags:tab===2&&tag?[tag]:[],parts:[],day:tab===1?selected:'',time:'',cycle:0,step:1,rank:0,anchor:0,notify:false,advance:0,sent:false,snooze:0,done:'',trash:0}}
+function next(t){
+ let s=t.day, anchor=t.anchor||+s.slice(-2);
+ do{
+ if(t.cycle<=2)s=shift(s,t.step*(t.cycle===2?7:1));
+ else{let m=month(s,t.step*(t.cycle===4?12:1));s=m.slice(0,8)+pad(Math.min(anchor,days(m)))}
+ if(!validDay(s))return null
+ }while(s<=today());
+ return {...t,day:s,id:uid(),created:today(),anchor,done:'',snooze:0,sent:false,parts:t.parts.map(p=>({...p,done:false}))}
+}
+function complete(t){
+ if(!t||t.trash)return;
+ if(t.done){t.done='';t.sent=fire(t)<Date.now()}
+ else{if(t.cycle&&t.day){let n=next(t);if(n)data.tasks.unshift(n);t.cycle=0}t.done=today();t.snooze=0}
+ if(save()){render();toast(t.done?'已完成':'已重新打开')}
+}
+function parse(text){
+ let s=text.trim(),day='',time='',cycle=0,advance=0,period='',w=false;
+ function take(r){let m=s.match(r);if(m)s=s.replace(m[0],' ');return m}
+ function num(x){if(!x)return 0;if(!isNaN(x))return +x;let d='零一二三四五六七八九',a=x.replace('两','二').split('十');return a.length===1?d.indexOf(a[0]):(a[0]?d.indexOf(a[0]):1)*10+(a[1]?d.indexOf(a[1]):0)}
+ let m=take(/提前\s*(\d{1,4}|半|[一二两三四五六七八九十]+)\s*(分钟|小时|天)(?:提醒我|提醒)?/);
+ if(m)advance=m[1]==='半'?30:Math.min(10080,num(m[1])*({分钟:1,小时:60,天:1440}[m[2]]));
+ if(m=take(/(每|下|本|这)?(?:周|星期|礼拜)([一二三四五六日天末])/)){
+ let index='一二三四五六日'.indexOf(m[2].replace('天','日').replace('末','六')),delta=index-(new Date().getDay()+6)%7;
+ day=shift(today(),m[1]==='下'?7+delta:(delta+7)%7);w=true;if(m[1]==='每')cycle=2
+ }else if(m=take(/每(天|日|周|星期|月|年)/))cycle=({天:1,日:1,周:2,星期:2,月:3,年:4})[m[1]];
+ if(m=take(/大后天|后天|明天|今天|明早|明晚|今晚|今早/)){
+ day=shift(today(),m[0]==='大后天'?3:m[0]==='后天'?2:m[0][0]==='明'?1:0);period=m[0].endsWith('晚')?'晚上':m[0].endsWith('早')?'早上':''
+ }else if(m=take(/(?:(\d{4})[-年/])?(\d{1,2})[-月/](\d{1,2})[日号]?/)){
+ day=(m[1]||today().slice(0,4))+'-'+pad(m[2])+'-'+pad(m[3]);if(!m[1]&&day<today())day=(new Date().getFullYear()+1)+day.slice(4);
+ if(!validDay(day))return {title:text,invalid:true}
+ }
+ period=take(/凌晨|早上|早晨|上午|中午|下午|傍晚|晚上/)?.[0]||period;
+ if(m=take(/(\d{1,2}|[一二两三四五六七八九十]+)(?:[:：](\d\d)|[点时]钟?(半|\d{1,2}分?|[一二三四五六七八九十]+分)?)/)){
+ let h=num(m[1]),min=m[3]==='半'?30:num((m[2]||m[3]||'').replace('分',''));if(h<12&&/下午|晚上|中午|傍晚/.test(period))h+=12;if(period==='凌晨'&&h===12)h=0;
+ if(h<0||h>23||min<0||min>59)return {title:text,invalid:true};time=pad(h)+':'+pad(min)
+ }else if(period)time=pad(({凌晨:1,早上:8,早晨:8,上午:9,中午:12,下午:15,傍晚:18,晚上:20})[period])+':00';
+ if(m=take(/(\d{1,4})(小时|分钟)后/)){let d=new Date(Date.now()+(+m[1])*(m[2]==='小时'?3600000:60000));day=iso(d);time=clock(d)}
+ if(day||time||cycle){
+ time||=pad(data.hour)+':00';
+ if((!day||w)&&(!day||day===today())&&time<=clock(new Date()))day=shift(today(),w||cycle===2?7:1);
+ day||=today()
+ }
+ let title=s.replace(/提醒我/g,'').replace(/^[\s，,。]+|[\s，,。]+$/g,'').trim()||text.trim();
+ return {title,day,time,cycle,advance,notify:!!day,rank:priority(text,day,time)}
+}
+function priority(s,day,time){const left=due({day,time})-Date.now();return /紧急|重要|考试|面试|务必|截止|缴费|答辩/.test(s)||left<=3600000?3:left<=172800000?2:1}
+
+
+const scene=`<svg class="land" viewBox="0 0 420 164" aria-hidden="true"><defs><linearGradient id="hill" x2=".7" y2="1"><stop stop-color="#57b2ff"/><stop offset="1" stop-color="#1153dd"/></linearGradient></defs>
+<circle cx="322" cy="49" r="43" fill="#fff" opacity=".09"/><circle cx="322" cy="49" r="31" fill="#fff" opacity=".15"/><circle cx="322" cy="49" r="22" fill="#fff3bc"/>
+<path d="M182 56q3-10 15-10c4-15 24-15 29-2q15-2 18 12M353 71q2-8 14-9c3-14 24-12 26 1q11 0 15 8" fill="#e2f8ff" opacity=".66"/>
+<path d="M0 111Q54 60 125 87T260 91T420 60V164H0" fill="#92cef9"/><path d="M0 124Q135 50 260 104T420 80V164H0" fill="#62adfa"/>
+<path d="M0 130Q140 164 275 103Q362 61 420 88V164H0" fill="url(#hill)"/>
+<path d="M0 100Q146 88 244 129T420 119V164H0" fill="#2069e7"/>
+<path d="M341 85q-55 15-19 24c61 14-36 34-23 55h-51c20-28 125-46 64-52q-37-12 29-27" fill="#ddefff"/>
+<path d="M342 85V43" stroke="#fff" stroke-width="2.5"/><path d="M343 44q12 6 25-1v16q-11 7-25 1" fill="#ffb353"/>
+<path d="M253 34q5-3 10 3 4-7 10-6m-41-8q4-3 8 2 3-5 8-5" fill="none" stroke="#eefaff" stroke-width="2" stroke-linecap="round"/></svg>`;
+function hero(){
+ const a=focusList(),n=a.filter(t=>t.done).length,p=a.length?Math.round(100*n/a.length):0;
+ return `<section class="hero">${scene}<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff45" stroke-width="8" fill="none"/><circle cx="50" cy="50" r="44" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="${p} 100"/></svg><b>${p}%</b></div><div class="desc"><p>今日进度</p><h2>${!a.length?'今天，轻松开始':a.length===n?'今天都完成了！':`还有 ${a.length-n} 件事`}</h2><p>已完成 ${n} / ${a.length} 项</p></div></section>`
+}
+function rows(list){
+ return `<div class="card">${list.map(t=>{
+ let f=group(t.folder),meta=[];
+ if(t.day)meta.push(`<span class="${late(t)?'danger':''}">${ic(t.notify?'bell':'time')}${late(t)?'已逾期 · ':''}${t.day===today()?'今天':fmt(t.day)} ${t.time}</span>`);
+ if(t.snooze)meta.push(`<span>延后至 ${fmt(iso(new Date(t.snooze)))} ${clock(new Date(t.snooze))}</span>`);
+ if(t.cycle)meta.push(`<span>${ic('repeat')}${every(t)}</span>`);
+ if(f)meta.push(`<span><i class="dot" style="--c:${f.color}"></i>${esc(f.name)}</span>`);
+ if(t.parts.length)meta.push(`<span>${ic('list')}${t.parts.filter(p=>p.done).length}/${t.parts.length}</span>`);
+ if(t.tags.length)meta.push(`<span>${esc(t.tags.map(s=>'#'+s).join(' '))}</span>`);
+ if(t.rank===3&&!t.done)meta.push('<span class="danger">高优先级</span>');
+ return `<div class="row ${t.done?'done':''}" style="--c:${rankColors[t.rank]}">${btn('toggle',t.done?'重新打开':'标记完成',ic(t.done?'check':'round'),'check',t.id)}${btn('edit',t.title,`<strong>${esc(t.title)}</strong>${meta.length?`<div class="meta">${meta.join('')}</div>`:''}`,'task',t.id)}${ico('options','更多操作','more',t.id,'muted')}</div>`
+ }).join('')}</div>`
+}
+function every(t){return t.step===1?cycles[t.cycle]:'每 '+t.step+' '+cycles[t.cycle].slice(1)}
+const heading=(name,n='',action='')=>`<div class="between section"><h3>${name}${n!==''?`<span class="chip">${n}</span>`:''}</h3>${action}</div>`;
+function taskList(a,home=false){
+ const overdue=home?a.filter(late):[],pending=a.filter(t=>!t.done&&(!home||!late(t))),done=a.filter(t=>t.done);
+ if(!a.length)return `<section class="empty card"><svg viewBox="0 0 80 70" aria-hidden="true"><ellipse cx="40" cy="62" rx="34" ry="5" fill="#4284ef18"/><g transform="rotate(-8 40 36)"><rect x="18" y="7" width="45" height="53" rx="9" fill="#a9cdff"/><rect x="22" y="9" width="45" height="52" rx="9" stroke="#8cbdff" fill="#e9f4ff"/><path d="M32 24h23M32 33h17M32 42h12" fill="none" stroke="#8cbfff" stroke-width="4" stroke-linecap="round"/></g><circle cx="60" cy="49" r="15" fill="#196cf2"/><path d="M53 49l5 5 9-10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><h3>${home?'今天还没有待办':tab===2?'没有匹配的事项':'这一天还没有安排'}</h3><p class="muted">${home?'从一件小事开始，给今天留点余地。':'可以添加任务，或切换日期和筛选条件。'}</p>${btn('add','新建待办',ic('plus')+'新建待办','tonal')}${!data.tasks.length?btn('demo','试用示例','试用示例','blue'):''}</section>`;
+ return (overdue.length?heading('<span class="danger">已逾期</span>',overdue.length)+rows(sorted(overdue)):'')+
+ (pending.length?heading(home?'今日待办':'待完成',pending.length,btn('sort','切换排序',(sortTime?'时间优先':'优先级排序')+ic('down'),'muted'))+rows(sorted(pending)):'')+
+ (done.length?heading('已完成',done.length,btn('fold',fold?'展开':'收起',(fold?'展开':'收起')+ic(fold?'right':'down'),'muted'))+(fold?'':rows(done)):'')
+}
+function calendar(){
+ let first=month(selected,0),len=days(first),offset=(stamp(first).getDay()+6)%7;
+ let markers=new Set(live().filter(t=>!t.done).map(t=>t.day));
+ return `<section class="card calendar"><div class="between"><h3>${first.slice(0,4)}年 ${+first.slice(5,7)}月</h3><div>${ico('prev','上个月','left')}${ico('next','下个月','right')}</div></div>
+ <div class="dates">${Array.from('一二三四五六日',d=>`<small>${d}</small>`).join('')}${'<i></i>'.repeat(offset)}${Array.from({length:len},(_,i)=>{let d=shift(first,i);return btn('day',d,`${i+1}${markers.has(d)?'<i></i>':''}`,d===(tab===1?selected:today())?'selected':d===today()?'blue bold':'',d)}).join('')}</div></section>`
+}
+function fast(){
+ return `<form class="card fast" id="fast"><span class="blue">${ic('spark')}</span><input autocomplete="off" class="bare" id="quick" maxlength="200" placeholder="明天下午3点取快递" aria-label="快速记录">${ico('voice','语音添加','mic')}<button class="primary" aria-label="识别并预览">${ic('up')}</button></form>`
+}
+function filtered(){
+ return live().filter(t=>(!folder||t.folder===folder)&&(!tag||t.tags.includes(tag))&&(!filter||(filter===1?!t.done:!!t.done))&&[t.title,t.note,...t.tags,...t.parts.map(p=>p.text)].join(' ').toLowerCase().includes(search.toLowerCase()))
+}
+function collections(){
+ let tags=[...new Set(live().flatMap(t=>t.tags))];if(!tags.includes(tag))tag='';
+ return `<div class="card fast">${ic('search')}<input class="bare" id="query" placeholder="搜索任务、标签或备注" aria-label="搜索" value="${esc(search)}">${ico('clear','清除筛选','close')}</div>
+ <div class="chips">${btn('folder','全部清单','全部清单',!folder?'on':'')}${data.folders.map(f=>btn('folder',f.name,f.icon+' '+esc(f.name),folder===f.id?'on':'',f.id)).join('')}${ico('newFolder','添加清单','plus')}</div>
+ ${folder?btn('editFolder','编辑清单',ic('edit')+'编辑当前清单','blue',folder):''}
+ <div class="chips">${['全部','未完成','已完成'].map((s,i)=>btn('filter',s,s,filter===i?'on':'',i)).join('')}${tags.map(s=>btn('tag',s,'#'+esc(s),tag===s?'on':'',s)).join('')}</div>
+ <div id="results">${taskList(filtered())}</div>`
+}
+function stats(){
+ let anchor=statMonth?month(cursor,0):shift(cursor,-((stamp(cursor).getDay()+6)%7)),len=statMonth?days(anchor):7;
+ const buckets={};for(const t of live()){let d=t.done||t.day||t.created,b=buckets[d]??={n:0,all:0};b.all++;if(t.done)b.n++}
+ const points=Array.from({length:len},(_,i)=>({d:shift(anchor,i),...(buckets[shift(anchor,i)]||{n:0,all:0})})),max=Math.max(1,...points.map(p=>p.n)),b=buckets[today()]||{n:0,all:0};
+ return `<div class="card pad"><div class="between"><div><small>今日完成</small><div class="big">${b.n} <small>/ ${b.all} 项</small></div></div><div><small>今日完成率</small><div class="big">${Math.round(100*b.n/(b.all||1))}%</div></div></div>
+ <div class="between section"><h3>完成趋势</h3><div>${btn('week','按周','周',!statMonth?'on':'')}${btn('month','按月','月',statMonth?'on':'')}</div></div>
+ <div class="between">${ico('statBack','上一期','left')}<span>${fmt(anchor)} – ${fmt(points.at(-1).d)} · 共 ${points.reduce((s,p)=>s+p.n,0)} 项</span>${ico('statNext','下一期','right')}</div>
+ <div class="stats">${points.map(p=>`<button class="bar" style="height:${p.n?85*p.n/max:1}%" data-a="day" data-id="${p.d}" title="${p.d} 完成 ${p.n} 项" aria-label="${p.d} 完成 ${p.n} 项">${p.n?`<span>${p.n}</span>`:''}</button>`).join('')}</div>
+ <div class="between muted">${(statMonth?[1,5,10,15,20,25,len]:Array.from('一二三四五六日')).map(d=>`<span>${d}</span>`).join('')}</div><p class="muted block">已完成按完成日统计，未完成按计划日或创建日统计。回收站不计入。</p></div>`
+}
+const setting=(a,k,title,value='')=>btn(a,title,`${ic(k)}<span>${title}</span><small>${esc(value)}</small>${ic('right')}`,'setting');
+function prefs(){
+ return stats()+`<div class="card block">${setting('theme','sun','外观',({auto:'跟随系统',light:'浅色',dark:'深色'})[data.theme])}${setting('alerts','bell','提醒中心','前台提醒')}${setting('editHour','time','默认提醒时间',pad(data.hour)+':00')}${setting('bin','trash','回收站',bin().length+' 项')}</div><div class="card block">${setting('export','export','导出备份','JSON')}${setting('import','import','恢复备份')}${setting('install','device','安装到主屏幕')}${data.tasks.some(t=>t.sample)?setting('removeDemo','trash','清除示例事项'):''}</div>
+ <p class="sub pad">轻办 LiteDo · 1.0<br>数据仅保存在此浏览器。清除网站数据或更换设备前，请先导出备份。网页关闭后无法定时唤醒提醒。</p>`
+}
+const navItems=[['sun','今天'],['cal','日历'],['list','清单'],['person','我的']];
+function render(){
+ const now=today(),intro=[`${fmt(now)} · ${week(now)}`,'把每一天安排得刚刚好',`${live().filter(t=>!t.done).length} 项待完成`,'完成统计与偏好设置'][tab];
+ const nav=navItems.map(([i,label],n)=>btn('tab',label,ic(i)+label,tab===n?'active':'',n));
+ $('#rail').innerHTML=`<div class="brand"><img src="data:image/png;base64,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" alt="">轻办 <b>LiteDo</b></div>${btn('add','新建待办',ic('plus')+'新建待办','primary')}${nav.slice(0,3).join('')}<div class="cap between">我的清单${ico('newFolder','新建清单','plus')}</div>${data.folders.map(f=>btn('folder',f.name,`<i class="dot" style="--c:${f.color}"></i><span class="grow">${esc(f.name)}</span><span class="counter">${live().filter(t=>!t.done&&t.folder===f.id).length}</span>`,tab===2&&folder===f.id?'active':'',f.id)).join('')}<div class="foot">${nav[3].replace('class="','class="wide ')}</div>`;
+ $('#nav').innerHTML=nav.slice(0,2).join('')+btn('add','新建待办',ic('plus'),'primary')+nav.slice(2).join('');
+ const next=live().filter(t=>!t.done&&t.day&&t.day>now).sort((a,b)=>due(a)-due(b)).slice(0,4);
+ $('#right').innerHTML=(tab!==1?calendar():'')+`<section class="card pad"><div class="between"><h3>接下来</h3>${ico('tab','查看日历','cal',1,'blue')}</div>${next.map(t=>btn('edit',t.title,`<i class="dot" style="--c:${rankColors[t.rank]}"></i><div class="grow"><b>${esc(t.title)}</b><small>${fmt(t.day)} ${t.time}</small></div>`,'upcoming',t.id)).join('')||'<p class="sub">未来几天暂无安排</p>'}</section>`+btn('install','安装轻办',ic('device')+'安装轻办','blue wide');
+ $('#page').innerHTML=`<header><div><h1>${navItems[tab][1]}</h1><p class="sub">${intro}</p></div><div class="actions">${tab===1?btn('day','回到今天','今天','tonal',now):ico('search','搜索','search','','surface')}${ico('alerts','提醒中心','bell','',live().some(alerting)?'surface danger':'surface')}</div></header>`+(blocked?'<div class="hint danger">本地存储不可用，无法保存。请允许站点存储，或在正常浏览器模式中打开。</div>':'')+[
+ ()=>hero()+fast()+taskList(focusList(),true),
+ ()=>calendar()+heading(fmt(selected)+' · '+week(selected),'',ico('add','添加任务','plus','','tonal'))+taskList(live().filter(t=>(t.day||t.created)===selected)),
+ collections,prefs][tab]();
+ const ready=live().filter(alerting);
+ if(ready.length)$('header').insertAdjacentHTML('afterend',btn('alerts','查看到时提醒',ic('bell')+ready.length+' 项提醒已到时间 · 查看','wide dangerline alertbar'));
+ if($('#query'))$('#query').oninput=e=>{search=e.target.value;$('#results').innerHTML=taskList(filtered())};
+ if($('#fast'))$('#fast').onsubmit=e=>{e.preventDefault();edit('', $('#quick').value.trim())}
+}
+
+
+function show(title,body,submit,action='保存'){
+ if(modal.open)modal.close();
+ modal.innerHTML=`<form id="dlg"><div class="between dlghead">${ico('close','关闭','close')}<h2 id="dlgTitle">${esc(title)}</h2>${submit?`<button class="blue bold" type="submit">${action}</button>`:'<span style="width:40px"></span>'}</div><div class="dlgbody stack">${body}</div></form>`;
+ $('#dlg').onsubmit=e=>{e.preventDefault();if(submit)submit(new FormData(e.target))};
+ modal.showModal();modal.scrollTop=0
+}
+function finish(msg){if(!save())return;modal.close();render();if(msg)toast(msg)}
+const options=(arr,val)=>arr.map((v,i)=>`<option value="${i}" ${+val===i?'selected':''}>${esc(v)}</option>`).join('');
+const field=(label,html)=>`<label class="field">${label}${html}</label>`;
+const part=p=>`<div class="flex part"><input type="checkbox" aria-label="完成子任务" ${p.done?'checked':''}><input class="grow" type="text" placeholder="子任务" maxlength="200" value="${esc(p.text)}">${ico('removePart','删除子任务','close')}</div>`;
+function edit(id='',raw='',voice=false){
+ let t=structuredClone(get(id)||blank()), parsed=raw?parse(raw):null;
+ if(parsed)Object.assign(t,parsed);
+ const input=(k,type='text',extra='')=>`<input name="${k}" type="${type}" value="${esc(t[k])}" ${extra}>`;
+ const picker=(k,arr)=>`<select name="${k}">${options(arr,t[k])}</select>`;
+ const lead=[...new Set([0,5,10,15,30,60,120,1440,t.advance])].sort((a,b)=>a-b);
+ show(id?'任务详情':'新建待办',`
+ ${parsed?`<p class="hint">${parsed.invalid?'日期无效，请手动设置。':'已按本地规则识别，请核对后保存。'}<br><small>${esc(raw)}</small></p>`:''}
+ <div class="flex">${input('title','text','required maxlength="200" placeholder="准备做什么？" aria-label="任务标题"')}${ico('dictate','语音输入','mic','','tonal')}</div>
+ <div class="between">${btn('parse','识别时间和优先级',ic('spark')+'识别时间和优先级','blue')}${ico('undoParse','恢复识别前内容','repeat')}</div>
+ <small id="feedback" aria-live="polite"></small>
+ <div class="pair">${field('计划日期',input('day','date','min="1000-01-01" max="9998-12-31"'))}${field('时间',input('time','time'))}</div>
+ <div class="between"><label class="flex"><input type="checkbox" name="notify" ${t.notify?'checked':''}>前台提醒</label>${btn('clearDate','取消日期','清除日期','blue')}</div>
+ <div id="lead">${field('提醒时间',`<select name="advance">${lead.map(n=>`<option value="${n}" ${n===t.advance?'selected':''}>${n?'提前 '+n+' 分钟':'准时'}</option>`).join('')}</select>`)}<small>仅在应用打开时检查，离开后再次打开会补报。</small></div>
+ <div class="pair">${field('重复',picker('cycle',cycles))}${field('间隔（按所选周期）',input('step','number','min="1" max="99" required'))}</div>
+ <div class="pair">${field('优先级',`<select name="rank">${!id&&!parsed?'<option value="auto" selected>智能推荐</option>':''}${options(ranks,!id&&!parsed?-1:t.rank)}</select>`)}${field('清单',`<select name="folder"><option value="">未分类</option>${data.folders.map(f=>`<option value="${f.id}" ${f.id===t.folder?'selected':''}>${f.icon} ${esc(f.name)}</option>`).join('')}</select>`)}</div>
+ ${field('标签',`<input name="tags" maxlength="200" placeholder="用空格或逗号分隔" value="${esc(t.tags.join(' '))}">`)}
+ <div class="between"><h3>子任务</h3>${btn('addPart','添加子任务',ic('plus')+'添加','blue')}</div><div id="parts" class="stack">${t.parts.map(part).join('')}</div>
+ ${field('备注',`<textarea name="note" rows="2" maxlength="5000">${esc(t.note)}</textarea>`)}
+ ${id?btn('delete','移至回收站','移至回收站','dangerline',id):''}`,fd=>{
+ const title=fd.get('title').trim(),day=fd.get('day'),time=fd.get('time'),notify=fd.has('notify'),advance=+fd.get('advance'),cycle=+fd.get('cycle'),step=+fd.get('step');
+ if(!title||(!day&&(time||notify||cycle))||(notify&&!time)){alert('请填写标题；重复或指定时间时需选日期，提醒需同时设置日期和时间。');return}
+ if(t.day!==day||cycle!==t.cycle||step!==t.step)t.anchor=day?+day.slice(8):0;
+ if(t.time!==time||t.day!==day||t.notify!==notify||t.advance!==advance){t.sent=false;t.snooze=0}
+ Object.assign(t,{title,day,time,notify,advance,cycle,step,rank:fd.get('rank')==='auto'?priority(title,day,time):+fd.get('rank'),note:fd.get('note').trim(),folder:fd.get('folder'),tags:[...new Set(fd.get('tags').split(/[\s,#，、]+/).filter(Boolean))],parts:$$('.part').map(el=>({text:el.children[1].value.trim(),done:el.children[0].checked})).filter(p=>p.text)});
+ if(id)Object.assign(get(id),t);else data.tasks.unshift(t);
+ finish('已保存')
+ });
+ let f=$('#dlg').elements,backup=null;
+ function sync(){$('#lead').hidden=!f.notify.checked;f.step.disabled=false;f.step.readOnly=+f.cycle.value===0}
+ function fill(p){for(let k of ['title','day','time','cycle','rank'])f[k].value=p[k];if(![...f.advance.options].some(o=>+o.value===p.advance))f.advance.add(new Option('提前 '+p.advance+' 分钟',p.advance));f.advance.value=p.advance;f.notify.checked=p.notify;sync()}
+ sync();f.notify.onchange=()=>{if(f.notify.checked){f.day.value||=today();f.time.value||=pad(data.hour)+':00'}sync()};f.cycle.onchange=sync;
+ f.time.onchange=()=>{if(f.time.value){f.day.value||=today();f.notify.checked=true}else f.notify.checked=false;sync()};
+ $('[data-a="clearDate"]').onclick=()=>{f.day.value=f.time.value='';f.cycle.value='0';f.notify.checked=false;sync()};
+ const undo=$('[data-a="undoParse"]');undo.hidden=true;
+ $('[data-a="parse"]').onclick=()=>{let p=parse(f.title.value);if(p.invalid){$('#feedback').textContent='日期或时间无效，请手动选择';return}
+ backup={...Object.fromEntries(new FormData($('#dlg'))),advance:+f.advance.value,notify:f.notify.checked};if(!p.day)Object.assign(p,{day:f.day.value,time:f.time.value,notify:f.notify.checked,advance:+f.advance.value});if(!p.cycle)p.cycle=+f.cycle.value;fill(p);undo.hidden=false;$('#feedback').textContent='已更新建议，保存前请核对时间。'};
+ undo.onclick=()=>{fill(backup);undo.hidden=true;$('#feedback').textContent='已恢复'};
+ $('[data-a="dictate"]').onclick=()=>dictate(f.title);
+ if(voice)dictate(f.title);else if(!id&&!raw)f.title.focus()
+}
+function dictate(input){
+ const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let feedback=$('#feedback');input.focus();
+ if(!Rec){feedback.textContent='此浏览器不支持语音识别，可使用键盘上的听写按钮。';return}
+ if(speech){speech.stop();return}
+ if(!confirm('浏览器的语音服务可能联网处理录音。是否开始听写？'))return;
+ try{
+ let r=speech=new Rec();r.lang='zh-CN';feedback.textContent='正在听…再次点麦克风结束';
+ r.onresult=e=>{input.value=e.results[0][0].transcript;feedback.textContent='已转写，可点「识别时间和优先级」'};
+ r.onerror=()=>feedback.textContent='听写失败，请检查权限或使用键盘听写。';r.onend=()=>{speech=null;if(feedback.textContent.startsWith('正在听'))feedback.textContent='录音已结束'};r.start()
+ }catch{speech=null;feedback.textContent='设备暂时无法使用语音输入。'}
+}
+modal.onclose=()=>{if(speech){speech.abort();speech=null}};
+function folderForm(id){
+ let f=group(id)||{id:uid(),name:'',icon:icons[0],color:colors[0]};
+ show(id?'编辑清单':'新建清单',`${field('清单名称',`<input required name="name" value="${esc(f.name)}" maxlength="24">`)}${field('图标',`<select name="icon">${options(icons,icons.indexOf(f.icon))}</select>`)}<div class="flex wrap">${colors.map(c=>`<label><input type="radio" name="color" value="${c}" ${c===f.color?'checked':''}><i class="dot" style="--c:${c};width:18px;height:18px"></i></label>`).join('')}</div>${id?btn('deleteFolder','删除清单','删除清单，保留事项','dangerline',id):''}`,fd=>{
+ let name=fd.get('name').trim();if(!name)return;Object.assign(f,{name,icon:icons[+fd.get('icon')],color:fd.get('color')});if(!id)data.folders.push(f);folder=f.id;tag=search='';tab=2;filter=0;finish()
+ })
+}
+function recycle(){
+ show('回收站',`<p class="muted">保留 30 天，过期后打开应用自动清理。</p>${bin().length?`<div class="between">${btn('restoreAll','全部恢复','全部恢复','blue')}${btn('purgeAll','清空','清空回收站','danger')}</div>`:'暂无已删除事项'}${bin().map(t=>`<div class="card pad"><h3>${esc(t.title)}</h3><small>${iso(new Date(t.trash+30*86400000))} 后清理</small><div class="between">${btn('restore','恢复','恢复','blue',t.id)}${btn('purge','永久删除','永久删除','danger',t.id)}</div></div>`).join('')}`)
+}
+function alerts(){
+ const list=sorted(live().filter(t=>!t.done&&t.notify&&!t.sent)).sort((a,b)=>fire(a)-fire(b));
+ show('提醒中心',`<p class="hint">页面打开时检查提醒，应用关闭或进入后台后不能保证送达。重要事项请同时使用系统提醒。</p>${list.map(t=>`<div class="pad card"><h3>${esc(t.title)}</h3><p class="${alerting(t)?'danger':'muted'}">${alerting(t)?'已到时间 · ':''}${fmt(iso(new Date(fire(t))))} ${clock(new Date(fire(t)))}</p><div class="flex wrap">${btn('toggle','完成','完成','blue',t.id)}${btn('later','延后','10 分钟后','blue',t.id)}${btn('tomorrow','明天提醒','明天此时','blue',t.id)}${btn('silent','忽略','忽略','muted',t.id)}</div></div>`).join('')||'<p>暂无待提醒事项</p>'}`)
+}
+function demo(){
+ if(data.tasks.length)return;
+ for(let [i,title] of ['整理本周的项目笔记','读完《小王子》第三章','晚饭后散步 20 分钟','给绿植浇水','准备下周的分享材料'].entries()){
+ const t=Object.assign(blank(),{title,sample:true,folder:data.folders[i%3]?.id||'',day:shift(today(),i===4?1:0),time:['','16:30','19:00','','10:00'][i],done:i===3?today():'',rank:[3,2,1,0,2][i],cycle:i===2?1:0});
+ if(i===0)t.parts=['汇总进度','记录问题','整理下一步'].map((text,i)=>({text,done:!i}));data.tasks.push(t)
+ }finish('已加载示例，可在「我的」清除')
+}
+function install(){
+ if(installPrompt){installPrompt.prompt();installPrompt=null;return}
+ show('安装轻办',`<p class="hint">${location.protocol==='file:'?'你正在使用本地预览。要安装到 iPhone，请先把完整网站目录部署到 HTTPS 地址。':window.matchMedia('(display-mode: standalone)').matches||navigator.standalone?'已经在独立窗口运行。':window.isSecureContext?'当前使用安全连接。':'当前网址不支持离线安装，请使用 HTTPS。'}</p><h3>iPhone</h3><p>用 Safari 打开网站，点分享，选择「添加到主屏幕」，启用「作为网页 App 打开」后点「添加」。首次打开请保持联网。</p><h3>Windows</h3><p>在 Edge 或 Chrome 打开 HTTPS 网站，点地址栏的安装按钮，或在菜单中选择安装应用。</p><p class="muted">不同浏览器、网址和主屏幕应用的数据可能独立。请先在「我的」导出备份。</p>`)
+}
+
+
+function reset(){folder=tag=search='';filter=0}
+function changeTab(n){tab=n;reset();selected=today();fold=true;window.scrollTo(0,0);render()}
+function theme(){
+ document.documentElement.classList.toggle('dark',data.theme==='dark'||data.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+ $('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const {a,id}=b.dataset,t=get(id);
+ switch(a){
+ case 'tab':changeTab(+id);break;
+ case 'close':modal.close();break;
+ case 'add':edit();break;
+ case 'edit':edit(id);break;
+ case 'toggle':if(modal.open)modal.close();complete(t);break;
+ case 'options':show(t.title,btn('edit','编辑',ic('edit')+'编辑任务','tonal',id)+btn('toggle','切换完成',ic('check')+(t.done?'重新打开':'标记完成'),'tonal',id)+btn('delete','删除',ic('trash')+'移至回收站','dangerline',id));break;
+ case 'delete':t.trash=Date.now();if(save()){modal.close();render();toast('已移至回收站','restore','撤销',id)}break;
+ case 'restore':case 'restoreAll':case 'purge':case 'purgeAll':{
+ const purge=a.startsWith('purge');if(purge&&!confirm('永久删除后无法恢复，确定继续？'))return;
+ if(purge)data.tasks=data.tasks.filter(v=>!v.trash||(id&&v.id!==id));else bin().filter(v=>!id||id===v.id).forEach(v=>v.trash=0);
+ $('#toast').hidden=true;if(save()){render();if(modal.open)recycle();else toast('已恢复')}break}
+ case 'bin':recycle();break;
+ case 'sort':sortTime=!sortTime;render();break;
+ case 'fold':fold=!fold;render();break;
+ case 'search':changeTab(2);$('#query').focus();break;
+ case 'clear':reset();render();break;
+ case 'tag':tag=tag===id?'':id;render();break;
+ case 'filter':filter=+id;fold=false;render();break;
+ case 'folder':reset();tab=2;folder=id;render();break;
+ case 'newFolder':case 'editFolder':folderForm(id);break;
+ case 'deleteFolder':if(confirm('删除此清单？其中的事项将保留。')){data.folders=data.folders.filter(f=>f.id!==id);for(let x of data.tasks)if(x.folder===id)x.folder='';reset();finish()}break;
+ case 'prev':case 'next':selected=month(selected,a==='prev'?-1:1);if(!validDay(selected))selected=today();render();break;
+ case 'day':tab=1;selected=id;render();window.scrollTo(0,0);break;
+ case 'week':case 'month':statMonth=a==='month';cursor=today();render();break;
+ case 'statBack':case 'statNext':{let n=a==='statBack'?-1:1;cursor=statMonth?month(cursor,n):shift(cursor,n*7);render();break}
+ case 'voice':edit('',$('#quick')?.value||'',true);break;
+ case 'addPart':$('#parts').insertAdjacentHTML('beforeend',part({text:''}));$('#parts').lastElementChild.children[1].focus();break;
+ case 'removePart':b.closest('.part').remove();break;
+ case 'alerts':$('#toast').hidden=true;alerts();break;
+ case 'later':case 'tomorrow':case 'silent':{
+ t.sent=a==='silent';let d=new Date();if(a==='tomorrow')d.setDate(d.getDate()+1);else d.setMinutes(d.getMinutes()+10);t.snooze=t.sent?0:+d;finish(t.sent?'已忽略':'提醒已延后');break}
+ case 'theme':show('外观',`<select name="theme">${options(['跟随系统','浅色','深色'],['auto','light','dark'].indexOf(data.theme))}</select>`,fd=>{data.theme=['auto','light','dark'][+fd.get('theme')];finish();theme()});break;
+ case 'editHour':show('默认提醒时间',`<p>智能识别只有日期的任务时使用。</p><select name="hour">${options(Array.from({length:24},(_,i)=>pad(i)+':00'),data.hour)}</select>`,fd=>{data.hour=+fd.get('hour');finish()});break;
+ case 'export':{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='LiteDo-'+today()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);break}
+ case 'import':$('#importer').click();break;
+ case 'demo':demo();break;
+ case 'removeDemo':if(confirm('移除全部示例，包括编辑过的示例？')){data.tasks=data.tasks.filter(t=>!t.sample);finish('已清除示例')}break;
+ case 'install':install();break
+ }
+});
+$('#importer').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{if(file.size>10000000)throw Error();let v=validate(JSON.parse(await file.text()));if(confirm(`备份包含 ${v.tasks.length} 项任务（含回收站）。恢复会替换本机全部数据，确定继续？`)){data=v;reset();finish('已恢复备份');theme()}}catch{alert('文件无效或超过 10 MB，未导入。')}
+};
+function clean(){
+ const prior=data.tasks.length;data.tasks=data.tasks.filter(t=>!t.trash||Date.now()-t.trash<30*86400000);
+ if(data.tasks.length!==prior)save()
+}
+let last='',minute='';
+function poll(){
+ if(document.hidden||modal.open||document.activeElement?.matches('input,textarea'))return;
+ if(minute!==Math.floor(Date.now()/60000)){minute=Math.floor(Date.now()/60000);if(!$('#quick')?.value){clean();render()}}
+ const dueNow=live().filter(alerting),hash=dueNow.map(t=>t.id+fire(t)).join(',');
+ if(hash&&hash!==last){if(!$('#quick')?.value)render();toast(`${dueNow.length} 项提醒已到时间`,'alerts','查看');navigator.vibrate?.(100)}
+ last=hash
+}
+addEventListener('storage',e=>{if(e.key===key){if(modal.open){alert('其他窗口已更新数据，请刷新后再编辑。');return}read();theme();render()}});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+read();theme();clean();render();poll();setInterval(poll,5000);document.addEventListener('visibilitychange',poll);
+if(location.protocol!=='file:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>toast('离线缓存未启用，请检查安全连接'));
+</script>
+</body></html>
